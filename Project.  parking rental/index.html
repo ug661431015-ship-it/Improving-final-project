@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyPark TH | ระบบจองที่จอดรถ</title>
+
+  <!-- ✅ ลิงก์ไปยังไฟล์ CSS -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- ฟอนต์ไทย -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>🅿️ EasyPark TH — ระบบจองที่จอดรถ</header>
+
+  <div class="container" id="app">
+
+    <!-- Carousel -->
+    <div id="carousel" style="margin-bottom:20px; text-align:center;">
+      <img id="slideImg" src="https://picsum.photos/id/1018/700/300" width="100%" style="border-radius:12px;">
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage">
+      <h2>เข้าสู่ระบบ</h2>
+      <label>ชื่อผู้ใช้</label>
+      <input type="text" id="username">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="password">
+      <div class="actions" style="justify-content:center;">
+        <button onclick="login()">เข้าสู่ระบบ</button>
+      </div>
+      <p id="loginError" class="error"></p>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="step1" style="display:none;">
+      <h2>Step 1: ข้อมูลลูกค้า</h2>
+      <label>รหัสบัตรประชาชน (13 หลัก)</label>
+      <input type="text" id="idcard" maxlength="13">
+      <label>ชื่อ</label>
+      <input type="text" id="fname">
+      <label>นามสกุล</label>
+      <input type="text" id="lname">
+      <label>เบอร์โทรศัพท์ (10 หลัก)</label>
+      <input type="text" id="phone" maxlength="10">
+      <label>ทะเบียนรถ</label>
+      <input type="text" id="license">
+      <label>ขนาดรถ</label>
+      <select id="carSize">
+        <option value="">-- เลือกขนาดรถ --</option>
+        <option>เล็ก</option>
+        <option>กลาง</option>
+        <option>ใหญ่</option>
+      </select>
+      <label>Spot ID</label>
+      <input type="text" id="spot">
+      <div class="actions">
+        <button onclick="nextStep(2)">ต่อไป</button>
+      </div>
+      <p id="errorStep1" class="error"></p>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" style="display:none;">
+      <h2>Step 2: เลือกจังหวัด / อำเภอ</h2>
+      <label>จังหวัด</label>
+      <select id="province" onchange="updateDistricts()">
+        <option value="">-- เลือกจังหวัด --</option>
+        <option value="ยะลา">ยะลา</option>
+        <option value="นราธิวาส">นราธิวาส</option>
+        <option value="ปัตตานี">ปัตตานี</option>
+      </select>
+      <label>อำเภอ</label>
+      <select id="district" onchange="showRates()"></select>
+      <div id="rateInfo" class="price-box"></div>
+      <div class="actions">
+        <button onclick="backStep(1)">ย้อนกลับ</button>
+        <button onclick="nextStep(3)">ต่อไป</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" style="display:none;">
+      <h2>Step 3: วันที่เริ่ม - วันที่สิ้นสุด</h2>
+      <label>วันที่เริ่ม</label>
+      <input type="date" id="startDate">
+      <label>วันที่สิ้นสุด</label>
+      <input type="date" id="endDate" onchange="calcPrice()">
+      <div id="priceInfo" class="price-box"></div>
+      <div class="actions">
+        <button onclick="backStep(2)">ย้อนกลับ</button>
+        <button onclick="nextStep(4)">ต่อไป</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step4" style="display:none;">
+      <h2>Step 4: ชำระเงิน</h2>
+      <p>กรุณาสแกน QR เพื่อชำระเงิน</p>
+      <div id="qrcode"></div>
+      <div class="actions">
+        <button onclick="backStep(3)">ย้อนกลับ</button>
+        <button onclick="confirmBooking()">ยืนยันการจอง</button>
+        <button onclick="nextStep('contactForm')">ติดต่อเรา</button>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div id="contactForm" style="display:none;">
+      <h2>📞 ติดต่อเรา</h2>
+      <label>ชื่อของคุณ</label>
+      <input type="text" id="contactName" required>
+      <label>อีเมล</label>
+      <input type="email" id="contactEmail" required>
+      <label>ข้อความ</label>
+      <textarea id="contactMsg" rows="4" required></textarea>
+      <div class="actions" style="justify-content:center;">
+        <button onclick="submitContact()">ส่งข้อความ</button>
+      </div>
+      <p id="contactResult"></p>
+    </div>
+
+  </div>
+
+  <footer>
+    👁️ ผู้เยี่ยมชมเว็บไซต์: <span id="visitorCount">0</span> ครั้ง
+  </footer>
+
+  <!-- ✅ โหลด QRCode.js และ script หลัก -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="index.js"></script>
+
+</body>
+</html>
